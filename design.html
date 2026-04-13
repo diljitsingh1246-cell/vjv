@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Designing | 3D Creative Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00d2ff;
+            --accent-1: #6366f1;
+            --accent-2: #92fe9d;
+            --bg-color: #020617; 
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+        }
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    perspective: 1000px;
+    position: relative; /* Ensures the pseudo-element stays contained */
+}
+
+body::before {
+    content: "";
+    position: fixed; /* Keeps background stationary during scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Places the background behind your content */
+    
+    /* Your background stack */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.1) 0px, transparent 50%),
+        url("graphic-design-1500-x-900-picture-lpuf40e9jm621ews.jpg");
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    /* Set opacity here (0.3 = 30%) */
+    opacity: 0.3; 
+}
+        /* --- Header Styles --- */
+        header.main-nav {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 800; text-decoration: none; color: var(--text-main); }
+        .logo span { color: var(--primary-color); }
+
+        .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; margin: 0; padding: 0; }
+        .nav-links a { color: var(--text-sub); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+         #courseFilter {
+            cursor: pointer;
+            outline: none;
+            background: transparent; 
+            border: 1px solid var(--primary); 
+            color: white; 
+            border-radius: 5px; 
+            padding: 5px;
+            transition: all 0.3s ease;
+        }
+
+        #courseFilter option {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        /* Responsive Nav */
+        @media (max-width: 768px) {
+            .nav-links { gap: 15px; }
+            .nav-links li:nth-child(3), .nav-links li:nth-child(4) { display: none; } /* Hide About/Tools on mobile */
+        }
+
+        /* --- Modal Styling --- */
+        #videoModal {
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.95); 
+            z-index: 2000; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            position: relative; 
+            width: 100%; 
+            max-width: 1000px; 
+            aspect-ratio: 16/9;
+            animation: modalFade 0.3s ease-out;
+        }
+
+        @keyframes modalFade {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute; top: -50px; right: 0; 
+            background: none; border: none; color: white; 
+            font-size: 2.5rem; cursor: pointer;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 20px 80px;
+        }
+
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 400px;
+            box-sizing: border-box;
+        }
+
+        .category-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px; height: 8px; margin-top: 15px; overflow: hidden;
+        }
+
+        .courseProgress {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-2));
+            transition: width 0.5s ease;
+        }
+
+        .btn-group { display: flex; gap: 12px; margin-top: 20px; }
+        .yt-btn {
+            padding: 12px; border-radius: 12px; text-decoration: none;
+            font-weight: 600; font-size: 0.85rem; flex: 1; color: white;
+            transition: 0.3s; border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .yt-btn.primary { background: linear-gradient(45deg, var(--accent-1), var(--accent-2)); }
+        .yt-btn.secondary { background: rgba(255,255,255,0.1); }
+        .yt-btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+        /* Custom Select Styling */
+        #courseFilter {
+            background: transparent;
+            color: var(--text-sub);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    
+          /* --- Footer --- */
+        footer {
+            background: #020408;
+            padding: 80px 20px 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .social-icons { display: flex; gap: 20px; margin-top: 20px; }
+        .social-icons a { color: var(--text-sub); font-size: 1.5rem; transition: 0.3s; }
+        .social-icons a:hover { color: var(--primary-color); transform: translateY(-5px); }
+
+        .footer-form { display: flex; gap: 10px; margin-top: 15px; }
+        .footer-form input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            flex: 1;
+        }
+
+        .footer-form button {
+            background: var(--primary-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-sub);
+            font-size: 0.8rem;
+        }
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.9rem;
+            }
+
+            .video-hero {
+                height: 40vh; /* Shorter hero for mobile */
+                padding: 20px;
+            }
+
+            .hero-content h1 {
+                letter-spacing: -1px; /* Tighter text for small screens */
+            }
+
+            .main-content {
+                margin-top: -40px; /* Bring cards up slightly less */
+                padding: 0 15px;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr; /* Force single column */
+                gap: 20px;
+            }
+
+            .module-card {
+                padding: 30px 20px;
+                /* Disable 3D tilt on mobile for better scrolling performance */
+                transform: none !important; 
+            }
+
+            .btn-group {
+                flex-direction: column; /* Stack buttons vertically */
+            }
+
+            .footer-container {
+                text-align: center;
+                grid-template-columns: 1fr;
+            }
+
+            .footer-section.brand-info {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   <header class="main-nav">
+        <nav class="nav-container">
+            <a href="#" class="logo">Pixel<span>Coach</span></a>
+            <ul class="nav-links">
+                <li><a href="Ui.html">Home</a></li>
+                <li class="dropdown">
+                    <select id="courseFilter" onchange="filterCourses(this.value)">
+                        <option value="" disabled selected>Filter Courses</option>
+                        <option value="design.html">Graphic Design</option>
+                        <option value="video.html">Video Editing</option>
+                        <option value="photo.html">Photo Editing</option>
+                    </select>
+                </li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Tools</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li id="signupNav"><a href="form.html">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="videoModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeVideo()">&times;</button>
+            <iframe id="videoPlayer" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:15px; border:1px solid var(--primary-color);"></iframe>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="categories-container">
+            <div class="category-card" data-category="logo">
+                <div>
+                    <i class="fas fa-pen-nib"></i>
+                    <h3>Logo Design</h3>
+                    <p style="color: var(--text-sub);">Crafting unique brand marks that stand the test of time.</p>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-bar-bg"><div class="courseProgress"></div></div>
+                    <p class="progressText" style="margin: 10px 0; font-weight:600; font-size: 0.85rem;">0% Completed</p>
+                    <div class="btn-group">
+                        <a href="https://youtube.com/playlist?list=PLIvvii1oTr9G3aK1UsLP1lD7AedE3pLSz&si=NYcQFqc9J5wUQsg0" class="yt-btn primary track-link">Beginner</a>
+                        <a href="https://youtube.com/playlist?list=PLIvvii1oTr9HnGJMFBGZe7D-kU_ztX_rU&si=RgxgH5vFyxKcTykG" class="yt-btn secondary track-link">Expert</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card" data-category="uiux">
+                <div>
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <h3>UI/UX Design</h3>
+                    <p style="color: var(--text-sub);">Designing seamless digital journeys and functional aesthetics.</p>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-bar-bg"><div class="courseProgress"></div></div>
+                    <p class="progressText" style="margin: 10px 0; font-weight:600; font-size: 0.85rem;">0% Completed</p>
+                   <div class="btn-group">
+                        <a href="https://youtube.com/playlist?list=PLIvvii1oTr9GAILuFIwlOTkHh0CGCjhlo&si=Sjp2SyWnNn97FlUL" class="yt-btn primary track-link">Beginner</a>
+                        <a href="https://youtube.com/playlist?list=PLIvvii1oTr9H_XHZ4-oQ_gWkF8u4gHVzG&si=wTgEAb8_PoyUlTrp" class="yt-btn secondary track-link">Expert</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card" data-category="poster">
+                <div>
+                    <i class="fas fa-clapperboard"></i>
+                    <h3>Poster Design</h3>
+                    <p style="color: var(--text-sub);">High-impact visual communication for cinematic storytelling.</p>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-bar-bg"><div class="courseProgress"></div></div>
+                    <p class="progressText" style="margin: 10px 0; font-weight:600; font-size: 0.85rem;">0% Completed</p>
+                     <div class="btn-group">
+                        <a href="https://youtube.com/playlist?list=PLIvvii1oTr9Hf7T5T2f2mBCWEV6exBL15&si=Ow816fEC3ixQst-Y" class="yt-btn primary track-link">Beginner</a>
+                        <a href="https://youtube.com/playlist?list=PLIvvii1oTr9E22S3_TwBkbytOcO0KCmX4&si=gc0Ohsgsd6IXmFLG" class="yt-btn secondary track-link">Expert</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="Ui.html" style="text-decoration:none; color:var(--text-sub); font-weight:600;"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </main>
+
+     <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section brand-info">
+                <div class="logo">Pixel<span>Coach</span></div>
+                <p style="color:var(--text-sub); max-width: 300px;">Empowering the next generation of digital creators with professional workflows.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/pixelcoach_?igsh=MTV6OHRjN3BmeXIwbg==" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@PixelCoach-7" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/pixelcoach" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://x.com/CoachPixel" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section newsletter">
+                <h3>Stay Inspired</h3>
+                <form class="footer-form">
+                    <input type="email" placeholder="pixelcoach7@gmail.com" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Pixel Coach. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        function filterCourses(url) {
+    if(url) window.location.href = url;
+}
+        // --- Navigation Logic ---
+        function filterCourses(url) {
+            if(url) window.location.href = url;
+        }
+
+        // --- 3D Tilt Logic ---
+        const cards = document.querySelectorAll('.category-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return; // Disable tilt on mobile for better UX
+                const cardRect = card.getBoundingClientRect();
+                const rotateX = (-(e.clientY - (cardRect.top + cardRect.height / 2)) / (cardRect.height / 2)) * 10;
+                const rotateY = ((e.clientX - (cardRect.left + cardRect.width / 2)) / (cardRect.width / 2)) * 10;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => card.style.transform = `rotateX(0deg) rotateY(0deg)`);
+        });
+
+        // --- Modal & Playlist Logic ---
+        const modal = document.getElementById('videoModal');
+        const player = document.getElementById('videoPlayer');
+
+        function openVideo(url) {
+            try {
+                const urlObj = new URL(url);
+                const playlistId = urlObj.searchParams.get('list');
+                
+                if (playlistId) {
+                    player.src = `https://www.youtube.com/embed/videoseries?list=${playlistId}&autoplay=1`;
+                    modal.style.display = 'flex';
+                } else {
+                    alert("Invalid Playlist URL");
+                }
+            } catch (err) {
+                console.error("URL error:", err);
+            }
+        }
+
+        function closeVideo() {
+            modal.style.display = 'none';
+            player.src = ''; 
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) closeVideo();
+        }
+
+        // --- Progress Tracking ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const categories = ['logo', 'uiux', 'poster'];
+            
+            categories.forEach(cat => {
+                const card = document.querySelector(`[data-category="${cat}"]`);
+                const bar = card.querySelector('.courseProgress');
+                const text = card.querySelector('.progressText');
+                const links = card.querySelectorAll('.track-link');
+
+                let progress = parseInt(localStorage.getItem(`progress_${cat}`)) || 0;
+                
+                const updateDisplay = (val) => {
+                    bar.style.width = val + '%';
+                    if(val >= 100) {
+                        text.style.color = "#4ade80";
+                        text.innerHTML = '✓ Course Finished';
+                    } else {
+                        text.innerText = val + '% Completed';
+                    }
+                };
+
+                updateDisplay(progress);
+
+                links.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const url = this.getAttribute('href');
+                        openVideo(url);
+
+                        if (progress < 100) {
+                            progress = Math.min(progress + 10, 100);
+                            localStorage.setItem(`progress_${cat}`, progress);
+                            updateDisplay(progress);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
